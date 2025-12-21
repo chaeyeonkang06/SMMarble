@@ -13,21 +13,21 @@
 #define MAX_NODETYPE    7
 #define MAX_GRADE       9
 
-#define SMM_NODETYPE_LECTURE         0
-#define SMM_NODETYPE_RESTAURANT      1
-#define SMM_NODETYPE_LABORATORY      2
-#define SMM_NODETYPE_HOME            3
-#define SMM_NODETYPE_LGOTOLAB        4
-#define SMM_NODETYPE_LFOODCHANCE     5
-#define SMM_NODETYPE_LFESTIVAL       6
+#define SMMNODE_TYPE_LECTURE         0
+#define SMMNODE_TYPE_RESTAURANT      1
+#define SMMNODE_TYPE_LABORATORY      2
+#define SMMNODE_TYPE_HOME            3
+#define SMMNODE_TYPE_LGOTOLAB        4
+#define SMMNODE_TYPE_LFOODCHANCE     5
+#define SMMNODE_TYPE_LFESTIVAL       6
 
 static char smmNodeName[MAX_NODETYPE][MAX_CHARNAME] = {
-    "lecture"
-    "restaurant"
-    "laboratory"
-    "home"
-    "gotolab"
-    "foodChance"
+    "lecture",
+    "restaurant",
+    "laboratory",
+    "home",
+    "gotolab",
+    "foodChance",
     "festival"
 };
 
@@ -54,6 +54,12 @@ void smmObj_genNode(char* name, int type, int credit, int energy)
 
 
 //member retrieving
+char* smmObj_getName(int node_nr)
+{
+    return (smm_name[node_nr]);
+}
+
+int 
 
 #if 0
 //element to string

@@ -20,22 +20,50 @@
 static int board_nr;
 static int food_nr;
 static int festival_nr;
+static int player_nr;
 
+static int player_pos[MAX_PLAYER];
+static int player_credit[MAX_PLAYER];
+static int player_name[MAX_PLAYER][MAX_CHARNAME];
+static int player_energy[MAX_PLAYER];
 
+void generatePlayers(int n, int initEnergy); //generate a new player
+void printPlayerStatus(void); //print all player status at the beginning of each turn
 
 //function prototypes
 #if 0
 int isGraduated(void); //check if any player is graduated
-void generatePlayers(int n, int initEnergy); //generate a new player
 void printGrades(int player); //print grade history of the player
 void goForward(int player, int step); //make player go "step" steps on the board (check if player is graduated)
-void printPlayerStatus(void); //print all player status at the beginning of each turn
 float calcAverageGrade(int player); //calculate average grade of the player
 smmGrade_e takeLecture(int player, char *lectureName, int credit); //take the lecture (insert a grade of the player)
 void* findGrade(int player, char *lectureName); //find the grade from the player's grade history
 void printGrades(int player); //print all the grade history of the player
 #endif
 
+void printPlayerStatus(void) //print all player status at the beginning of each turn
+{
+    int i;
+    for(i=0;i<n;i++)
+    {
+        printf("%s - position : %i(%s), credit: %i, energy: %i\n",
+               player_name[i], player_pos[i], smmObj_getName(player_pos[i]), player_credit[i], player_energy[i]);
+    }
+}
+
+void generatePlayers(int n, int initEnergy) //generate a new player
+{
+    int i;
+    for(i=0;i<n;i++)
+    {
+        player_pos[i] = 0;
+        player_credit[i] = 0;
+        player_energy[i] = initEnergy;
+        
+        printf("input %i-player name:");
+        scanf("%s", player_name[i]);
+    }
+}
 
 
 
@@ -136,16 +164,27 @@ int main(int argc, const char * argv[]) {
     fclose(fp);
     printf("Total number of festival cards : %i\n", festival_nr);
     
-    
+#endif
     
     //2. Player configuration ---------------------------------------------------------------------------------
-    /*
+    
     do
     {
         //input player number to player_nr
+        printf("input player number:");
+        scanf("%i", &player_nr);
+        fflush(stdin);
+        
+        if(player_nr<=0 || player_nr>MAX_PLAYER)
+            printf("invalid player number!\n");
     }
-    while ();
+    while (player_nr<=0 || player_nr>MAX_PLAYER);
+    
+    
     generatePlayers();
+    
+    cnt=0;
+    pos=0;
     */
     
     //3. SM Marble game starts ---------------------------------------------------------------------------------
@@ -168,7 +207,6 @@ int main(int argc, const char * argv[]) {
         //4-5. next turn
         
     }
-#endif
     
     return 0;
 }
